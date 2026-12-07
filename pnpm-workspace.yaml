@@ -8,7 +8,12 @@ peerDependencyRules:
 overrides:
   '@vercel/routing-utils>path-to-regexp': 6.3.0
   '@vercel/cli-config>zod': ^4.6.6
-  '@vercel/nft>glob': ^14.0.2
+  '@vercel/nft>glob': ^14.0.6
+  # tar <8: GHSA-25mm-r35j-6hgm / GHSA-mhqm-9wj8-w7r4; 8.x keeps the CJS tar.extract/create API node-pre-gyp uses.
+  '@mapbox/node-pre-gyp>tar': 8.1.3
+  # cross-spawn <7.1.1 and ws <8.23.0 (via @vercel/oidc / @vercel/functions): same-major patch releases.
+  'cross-spawn@>=7 <7.1.1': ^7.1.1
+  'ws@>=8 <8.23.0': ^8.23.0
   # satori pins fflate 0.7.x; 0.7.5 fixes GHSA-px8p-9vwx-vf98 (ZIP64 infinite loop).
   'fflate@>=0.7.0 <0.7.5': 0.7.5
   # Dev tools only (pnpm audit): patched versions within the API each parent already uses.
@@ -18,7 +23,7 @@ overrides:
   'get-uri>basic-ftp': 6.2.3
   'chromium-bidi>zod': 4.6.7
   # ESLint 10.14 and typescript-eslint pin minimatch ^10; 11.0.1 fixes GHSA-g3hv-75wg-m249 (same API).
-  'minimatch@>=10 <11.0.1': ^11.0.1
+  'minimatch@>=10 <11.0.8': ^11.0.8
   # extract-zip has no fixed release; @puppeteer/browsers 3 no longer depends on it.
   'puppeteer-core>@puppeteer/browsers': 3.2.5
   # ...which needs proxy-agent 8 as a peer (lhci uses the same ProxyAgent class).
