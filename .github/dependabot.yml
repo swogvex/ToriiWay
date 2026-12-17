@@ -9,25 +9,18 @@ updates:
       # TS 7 is not yet supported by @astrojs/check or typescript-eslint
       - dependency-name: 'typescript'
         versions: ['>=7']
+    # One PR a week for every minor and patch update: each merge deploys, and each deploy
+    # empties the CDN cache, so every dictionary page wakes the database again. Majors stay
+    # separate PRs because they need their own review.
     groups:
-      astro:
-        patterns: ['astro', '@astrojs/*']
-      tooling:
-        patterns:
-          [
-            'eslint*',
-            'typescript*',
-            '@typescript-eslint/*',
-            'stylelint*',
-            'postcss-html',
-            'prettier*',
-          ]
-      testing:
-        patterns: ['vitest', '@playwright/*', '@axe-core/*', '@lhci/*']
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
   - package-ecosystem: github-actions
     directory: /
+    # Workflow-only changes skip the Vercel deploy (ignoreCommand in vercel.json).
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns: ['*']

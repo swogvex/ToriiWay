@@ -8,6 +8,8 @@ import { SAMPLE_KANJI, SAMPLE_WORD, type CommonWord, type SenseResult } from './
  * so only the first visit to each page reaches the database.
  */
 export const CDN_CACHE = 'public, s-maxage=604800, stale-while-revalidate=2592000';
+/** Missing entries and expired runs: a day at the edge, so bots retrying old URLs don't wake the database. */
+export const CDN_CACHE_MISSING = 'public, max-age=0, s-maxage=86400';
 
 export interface SentenceResult {
   id: number;
