@@ -41,10 +41,10 @@ test.describe('kanji page', () => {
   });
 
   for (const path of ['/learn/kanji/二', '/learn/kanji/abc', '/learn/kanji/%E4%B8%80%E4%BA%8C']) {
-    test(`answers 404 and is not cached: ${path}`, async ({ page }) => {
+    test(`answers 404, cached for a day: ${path}`, async ({ page }) => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(404);
-      expect(response?.headers()['cache-control']).toBe('no-store');
+      expect(response?.headers()['cache-control']).toBe('public, max-age=0, s-maxage=86400');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Not in the dictionary');
     });
   }

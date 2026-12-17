@@ -1,5 +1,6 @@
 import {
   CDN_CACHE,
+  CDN_CACHE_MISSING,
   isKanjiGroup,
   isKanjiParam,
   isWordParam,
@@ -21,7 +22,8 @@ const STATUS: Record<DetailView, number> = { ok: 200, missing: 404, unavailable:
 
 function finish(response: PageResponse, view: DetailView): void {
   response.status = STATUS[view];
-  response.headers.set('Cache-Control', view === 'ok' ? CDN_CACHE : 'no-store');
+  const cache = { ok: CDN_CACHE, missing: CDN_CACHE_MISSING, unavailable: 'no-store' };
+  response.headers.set('Cache-Control', cache[view]);
 }
 
 export async function loadKanji(

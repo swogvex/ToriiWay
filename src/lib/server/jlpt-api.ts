@@ -263,7 +263,8 @@ export async function recentHandler(deps: JlptDeps): Promise<Response> {
   return new Response(JSON.stringify(body), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'public, max-age=60, s-maxage=60',
+      // Neon sleeps after 5 idle minutes; a 10-minute edge copy stops each /jlpt visit from waking it.
+      'Cache-Control': 'public, max-age=60, s-maxage=600',
     },
   });
 }

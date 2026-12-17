@@ -1,3 +1,4 @@
+import { CDN_CACHE_MISSING } from '../dictionary/detail';
 import { jlptDeps } from '../server/context';
 import { buildReport, percentileOf, type ReportData } from './report';
 import type { RunRecord } from './run';
@@ -53,9 +54,14 @@ export async function loadResult(
 
   response.status = STATUS[view];
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-  response.headers.set(
-    'Cache-Control',
-    view === 'report' ? 'private, max-age=300' : 'private, no-store',
-  );
+  // Missing and expired runs never come back and show no personal data, so the edge may keep them.
+  const cache: Record<ResultView, string> = {
+    report: 'private, max-age=300',
+    missing: CDN_CACHE_MISSING,
+    gone: CDN_CACHE_MISSING,
+    open: 'private, no-store',
+    unavailable: 'private, no-store',
+  };
+  response.headers.set('Cache-Control', cache[view]);
   return { id, view, run, report, percentile, now };
 }
