@@ -4,6 +4,8 @@ import NotFoundPage from '../../components/shell/NotFoundPage.astro';
 export const prerender = false;
 
 Astro.response.status = 404;
+// Repeated hits on the same missing URL are served by the CDN; each deploy clears it.
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=86400');
 ---
 
 <NotFoundPage />

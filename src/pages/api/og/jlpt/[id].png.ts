@@ -41,7 +41,8 @@ export const GET: APIRoute = (context) =>
     return new Response(new Blob([new Uint8Array(png)], { type: 'image/png' }), {
       headers: {
         'Content-Type': 'image/png',
-        'Cache-Control': 'public, max-age=3600',
+        // The CDN keeps the render (resvg is the costliest call) for a day, never past the run's expiry.
+        'Cache-Control': `public, max-age=3600, s-maxage=${Math.max(0, Math.min(86_400, Math.floor((run.expiresAt - Date.now()) / 1000)))}`,
         'X-Robots-Tag': 'noindex, nofollow',
         'Content-Disposition': `inline; filename="toriiway-${run.level.toLowerCase()}-report.png"`,
       },
